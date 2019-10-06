@@ -1,0 +1,9 @@
+@startuml sampleSequenceDiagram
+
+participant Client
+participant Server
+
+Client -> Server: requestMessage
+Client <-- Server: responseMessage
+
+@enduml
