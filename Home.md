@@ -1,6 +1,6 @@
 # Screen Viewer
 
-Screen Viewer is an Android to Android Screen Casting Apllication using Wifi Hotspot.
+Screen Viewer is an Android to Android Screen Casting Apllication using Wifi Hotspot. No need of external network connection, because this app uses Wifi Hotspot as a medium to establish conenction to viewers. The main idea of this app is to show your device screen during presentations, demo and collaborations. It uses MJPEG to encode screen images and send them through the network. Application uses Android Cast feature and requires at least Android 5.0 to run.
 
 This wiki page contains UML diagrams for this project.
 
