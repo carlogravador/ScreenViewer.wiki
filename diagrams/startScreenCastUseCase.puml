@@ -1,0 +1,37 @@
+@startuml startScreenCastUseCase
+
+actor Host
+participant MainUI
+participant ScreenCastService
+participant MediaProjection
+participant ImageReader
+participant ServerThread
+
+group Use case: Start Screen Sharing
+    Host -> MainUI : Start Screen Sharing
+    alt Wifi Hotspot Enabled
+        MainUI -> ScreenCastService : startActionScreenCast()
+        ScreenCastService -> ScreenCastService : startNotification()
+        ScreenCastService -> ServerThread : run()
+        ref over ServerThread: Use case:\nConnection between \nServer and Client
+        ScreenCastService -> MediaProjection : startMediaProjection()
+        MediaProjection -> ImageReader : getSurface()
+        note over MediaProjection
+            Create Virtual Display
+            using ImageReader's Surface
+            Screen Recording will be rendered
+            to ImageReader's Surface
+        end note
+        loop while Recording
+            ImageReader -> ServerThread : broadCastMessage(image buffer)
+            ref over ServerThread : Use case:\nSending Message \nFrom Server \nto Client
+        end
+    else 
+        note over MainUI
+            Go to Wifi Hotspot Settings
+        end note
+    end
+end
+
+
+@enduml

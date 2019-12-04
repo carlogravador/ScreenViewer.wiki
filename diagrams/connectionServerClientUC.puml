@@ -1,0 +1,30 @@
+@startuml connectionServerClientUC
+!pragma teoz true
+participant ServerThread
+participant ClientThread
+
+group Use case: Connection between Server and Client
+/ note over ClientThread
+        Socket s = new Socket(IP, port)
+    end note
+    ClientThread -> ServerThread : connectionRequest
+
+    loop while Server is running
+        / note over ServerThread
+            <b>Socket s = socketServer.accept()
+            This is a blocking operation
+            Waiting for client's request for connection before proceeding
+        end note
+        ...
+        note over ServerThread
+            Add to Client List
+        end note
+        ServerThread -> ClientThread : connectionResponse()
+    end
+    alt connection accepted
+        ref over ServerThread, ClientThread : Use Case:\nSending message from Server to Client
+    else connection failed
+        note over ClientThread : Display Connection not accepteed
+end
+
+@enduml

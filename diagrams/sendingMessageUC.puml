@@ -1,0 +1,36 @@
+@startuml sendingMessageUC
+participant ServerThread
+participant ClientThread
+
+group Use case: Sending Message from Server to Client
+    ...
+    ref over ServerThread, ClientThread : Use Case: Connection Between Server and Client
+    ...
+   -> ServerThread : broadcastMssage(Image bytes)
+    loop for each connected clients
+        note over ServerThread
+            Get Client's InputStream
+            Get bytes's length
+            Write bytes's length to InputStream
+        end note
+        ServerThread -> ClientThread : send(bytes.length)
+        note over ClientThread
+            Create buffer[bytes.length]
+        end note
+        loop while all bytes not delivered
+            ServerThread -> ClientThread : send(byte[index])
+            note over ClientThread
+                Append byte to buffer
+            end note
+        end
+        alt if sending to client fails
+            ServerThread -> ServerThread : removeConnection(client)
+        end
+        note over ClientThread
+            Decode Buffer to Image
+        end note
+    end
+
+end
+
+@enduml

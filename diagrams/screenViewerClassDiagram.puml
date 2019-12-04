@@ -1,0 +1,86 @@
+@startuml screenViewerClassDiagram
+
+package "package.screenviewer.host"
+{
+    class ScreenCastService
+    {
+        {static} -bool isStarted
+        ..Getter..
+        {static} +bool isStarted()
+        ----
+        {static} +startActionScreenCast()
+        -startNotification()
+        -handleActionScreenCast()
+        -startMediaProjection()
+        -stopMediaProjection()
+    }
+
+    class ServerThread
+    {
+        -bool isRunning
+        -ServerSocket socket
+        ----
+        +run()
+        +stop()
+        +brodcastMessage(Message)
+        -removeClient(client)
+        -clearResources()
+        -acceptConnection()
+    }
+
+    class ImageAvailableListener
+    {
+        +onImageAvailable()
+        -resizeImage()
+    }
+
+    ScreenCastService *- ServerThread : has >
+    ServerThread o- ImageAvailableListener : uses <
+    ServerThread "one" --- "many" package.screenviewer.client.ClientThread : has
+    ScreenCastService -down--o package.android.MediaProjection : uses >
+    ImageAvailableListener -down--* package.android.ImageReader : has <
+}
+
+package "package.android" #DDDDDD
+{
+    note as n1
+        Android External Package
+    end note
+
+    class MediaProjection
+    {
+        +createVirtualDisplay(height, width, surface)
+    }
+
+    class ImageReader
+    {
+        +getSurface()
+    }
+
+    MediaProjection -o ImageReader : uses >
+}
+
+package "package.screenviewer.client"
+{
+    class ClientActivity
+    {
+        -View view
+        +updateView()
+    }
+
+    class ClientThread
+    {
+        -bool isConnected
+        -Socket socket
+        +stopConnection()
+        +run()
+        -connectToServer(IP, port)
+        -listenToServer()
+        -closeSocket()
+
+    }
+
+    ClientActivity *- ClientThread : uses >
+}
+
+@enduml

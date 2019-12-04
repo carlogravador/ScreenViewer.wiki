@@ -1,0 +1,16 @@
+@startuml stopAccessScreenCastUC
+
+actor Viewer
+participant ClientActivity
+participant ClientThread
+participant MainUI
+
+group Use case: Stop Accessing Screen Sharing
+    Viewer -> ClientActivity : Stop Accessing Screen Sharing
+    ClientActivity -> ClientThread : stopConnection()
+    ClientThread -> ClientThread : closeSocket()
+    ClientActivity -> MainUI : openMainUI()
+end
+
+
+@enduml

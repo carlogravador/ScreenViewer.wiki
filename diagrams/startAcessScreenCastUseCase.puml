@@ -1,0 +1,29 @@
+@startuml startAccessScreenCastUseCase
+
+actor Viewer
+participant MainUI
+participant ClientActivity
+participant ClientThread
+
+group Use case: Access Screen Sharing
+    Viewer -> MainUI : Access Screen Sharing
+    alt Connected to Wifi
+        MainUI -> ClientActivity : startActivity()
+        ClientActivity -> ClientThread : run(IP, port)
+        ref over ClientThread: Use case:\nConnection between \nServer and Client
+        loop while Connected to Server
+            ref over ClientThread : Use case:\nSending Message \nFrom Server \nto Client
+            note over ClientThread
+            end note
+            ClientThread -> ClientActivity : updateView()
+        end
+
+    else 
+        note over MainUI
+            Go to Wifi Settings
+        end note
+    end
+end
+
+
+@enduml

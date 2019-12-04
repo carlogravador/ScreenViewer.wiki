@@ -1,0 +1,17 @@
+@startuml stopScreenCastUseCase
+
+actor Host
+participant MainUI
+participant ScreenCastService
+participant MediaProjection
+participant ServerThread
+
+group Use case: Start Screen Sharing
+    Host -> MainUI : Stop Screen Sharing
+    alt Wifi Hotspot Enabled
+        MainUI -> ScreenCastService : StopService()
+        ScreenCastService -> ServerThread : stop()
+        ServerThread -> ServerThread : clearResources()
+        ScreenCastService -> MediaProjection : stopMediaProjection()
+end
+@enduml
