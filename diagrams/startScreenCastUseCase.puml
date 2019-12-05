@@ -5,6 +5,7 @@ participant MainUI
 participant ScreenCastService
 participant MediaProjection
 participant ImageReader
+participant ImageAvailableListener
 participant ServerThread
 
 group Use case: Start Screen Sharing
@@ -23,7 +24,11 @@ group Use case: Start Screen Sharing
             to ImageReader's Surface
         end note
         loop while Recording
-            ImageReader -> ServerThread : broadCastMessage(image buffer)
+            ImageReader -> ImageAvailableListener : onImageAvailable(Image)
+            note over ImageAvailableListener
+                Resize Image and Convert to Bytes
+            end note
+            ImageAvailableListener -> ServerThread : brodcastMessage(bytes)
             ref over ServerThread : Use case:\nSending Message \nFrom Server \nto Client
         end
     else 
